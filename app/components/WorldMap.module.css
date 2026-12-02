@@ -4,13 +4,18 @@ path:not(.rsm-geography) {
     fill: none
 }
 
-.rsm-geography {
+.rsm-geography[data-selected="false"] {
   outline: none;
   fill: #171717
 }
-.rsm-geography:hover {
+.rsm-geography[data-selected="true"] {
+  outline: none;
+  fill: #926d1d
+}
+
+.rsm-geography[data-selected="false"]:hover {
   fill: #464117
 }
-.rsm-geography:focus {
-  fill: #a79b31
+.rsm-geography[data-selected="true"]:hover {
+  fill: #866e2b
 }
