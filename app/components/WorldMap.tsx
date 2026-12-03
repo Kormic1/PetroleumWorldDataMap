@@ -1,29 +1,20 @@
 "use client";
 
-import { useState } from "react";
 import { ComposableMap, Geographies, Geography, ZoomableGroup } from "react-simple-maps";
-import styles from "./WorldMap.module.css";
-import { SidePanel, SelectedCountry } from "./SidePanel";
+import { SelectedCountry } from "./SidePanel";
+
+interface WorldMapProps {
+  countries: Record<string, SelectedCountry>;
+  toggleCountry: (code: string, name: string) => void;
+}
 
 const GEO_URL = "/geoBoundariesCGAZ_ADM0.json"
 
-export function WorldMap() {
-  const [selectedCountries, setSelectedCountries] = useState<Record<string, SelectedCountry>>({});
-
-  const toggleCountry = (code: string, name: string) => {
-    setSelectedCountries(({ [code]: removed, ...rest }) =>
-      removed ? rest : { ...rest, [code]: { code, name } }
-    );
-  };
-
-  const clearAll = () => setSelectedCountries({});
-
-  const sortedSelectedCountries = Object.values(selectedCountries).sort((a, b) =>
-    a.name.localeCompare(b.name)
-  );
-
+export function WorldMap({
+  countries,
+  toggleCountry
+} : WorldMapProps) {
   return (
-    <div className={`relative h-dvh w-screen overflow-hidden bg-[#080808] ${styles.map}`}>
       <ComposableMap
         className="w-full h-full"
         projection="geoEqualEarth"
@@ -43,7 +34,7 @@ export function WorldMap() {
                   const name = String(
                     geo.properties?.shapeName ?? geo.properties?.name ?? code
                   );
-                  const isSelected = Boolean(selectedCountries[code]);
+                  const isSelected = Boolean(countries[code]);
                   
                   return (
                     <Geography
@@ -63,11 +54,5 @@ export function WorldMap() {
           </Geographies>
         </ZoomableGroup>
       </ComposableMap>
-
-      <SidePanel
-        countries={sortedSelectedCountries}
-        onClearAll={clearAll}
-      />
-    </div>
   );
 }
