@@ -5,9 +5,13 @@ import { WorldMap } from "./WorldMap";
 import { SidePanel } from "./SidePanel";
 import { Country } from "../types/types"
 import styles from "../css/WorldMap.module.css";
+import { PopupWindow } from "./ui/PopupWindow";
+import { Button } from "./ui/Button";
+import { CountryFlag } from "./ui/CountryFlag";
 
 export function PageWrapper() {
   const [selected, setSelected] = useState<Record<string, Country>>({});
+  const [showCountriesList, setShowCountriesList] = useState<boolean>(false);
 
   function toggleOne(code: string, name: string) {
     setSelected((prev) => {
@@ -57,9 +61,36 @@ export function PageWrapper() {
       />
       <SidePanel
         countries={sortedCountries}
-        onRemoveOne={toggleOne}
         onRemoveAll={removeAll}
+        onShowCountriesList={setShowCountriesList}
       />
+      <PopupWindow
+        isVisible={showCountriesList}
+        setVisible={setShowCountriesList}
+      >
+        <p className="text-xl font-semibold">Selected countries</p>
+        <ul className="flex-1 min-h-0 overflow-y-auto mt-4">
+          {sortedCountries.length > 0 && (
+            sortedCountries.map((c) => (
+              <li
+                key={c.code}
+                className="flex items-center justify-between border border-white/20 rounded-lg bg-[#252525] p-2 m-2"
+              >
+                <div className="flex items-center justify-start">
+                  <CountryFlag code={c.code} className="p-4 ml-4" />
+                  <p className="ml-8 font-semibold">{c.name}</p>
+                </div>
+                <Button
+                  onClickDo={() => toggleOne(c.code, c.name)}
+                  className="p-4"
+                >
+                  Remove
+                </Button>
+              </li>
+            ))
+          )}
+        </ul>
+      </PopupWindow>
     </div>
   );
 }

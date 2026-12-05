@@ -1,5 +1,5 @@
 interface ButtonProps {
-  isActive: boolean;
+  isActive?: boolean;
   onClickDo: () => void;
   disabledTooltip?: string;
   className? : string;
@@ -7,7 +7,7 @@ interface ButtonProps {
 }
 
 export function Button({
-  isActive,
+  isActive = true,
   onClickDo,
   disabledTooltip,
   className,
