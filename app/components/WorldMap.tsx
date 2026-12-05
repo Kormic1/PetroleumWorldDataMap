@@ -15,7 +15,16 @@ interface WorldMapProps {
 const GEO_URL = "/maps/geoBoundariesCGAZ_ADM0.json";
 const CONTINENTS: Record<string, string> = isoToContinent;
 
-export function WorldMap({ selected, onToggleOne, onToggleMany }: WorldMapProps) {
+const MAP_SCALE : number = 225;
+const MAP_CENTER : [number, number] = [0, 0];
+const MAP_BOUNDS : [number, number][] = [[0, 0], [800, 600]];
+
+export function WorldMap({
+  selected,
+  onToggleOne,
+  onToggleMany
+}: WorldMapProps) {
+
   const [hovered, setHovered] = useState("");
 
   const handleContinentShiftClick = (
@@ -37,9 +46,9 @@ export function WorldMap({ selected, onToggleOne, onToggleMany }: WorldMapProps)
       <ComposableMap
         className="w-full h-full"
         projection="geoEqualEarth"
-        projectionConfig={{ scale: 225, center: [10, 0] }}
+        projectionConfig={{ scale: MAP_SCALE, center: MAP_CENTER }}
       >
-        <ZoomableGroup translateExtent={[[0, 0], [800, 600]]}>
+        <ZoomableGroup translateExtent={MAP_BOUNDS}>
           <Geographies geography={GEO_URL}>
             {({ geographies, borders }) => {
               

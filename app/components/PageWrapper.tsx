@@ -9,7 +9,7 @@ import styles from "../css/WorldMap.module.css";
 export function PageWrapper() {
   const [selected, setSelected] = useState<Record<string, Country>>({});
 
-  const toggleOne = (code: string, name: string) => {
+  function toggleOne(code: string, name: string) {
     setSelected((prev) => {
       const next = { ...prev };
       if (next[code]) {
@@ -19,9 +19,9 @@ export function PageWrapper() {
       }
       return next;
     });
-  };
+  }
 
-  const toggleMany = (countries: Country[]) => {
+  function toggleMany(countries: Country[]) {
     if (countries.length === 0) return;
 
     setSelected((prev) => {
@@ -40,7 +40,9 @@ export function PageWrapper() {
     });
   };
 
-  const clearAll = () => setSelected({});
+  function removeAll() {
+    setSelected({})
+  };
 
   const sortedCountries = Object.values(selected).sort((a, b) =>
     a.name.localeCompare(b.name)
@@ -55,7 +57,8 @@ export function PageWrapper() {
       />
       <SidePanel
         countries={sortedCountries}
-        onClearAll={clearAll}
+        onRemoveOne={toggleOne}
+        onRemoveAll={removeAll}
       />
     </div>
   );

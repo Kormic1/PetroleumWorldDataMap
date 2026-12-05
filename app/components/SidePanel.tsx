@@ -1,40 +1,55 @@
 "use client";
 
 import { Country } from "../types/types";
+import { Button } from "./ui/Button";
 
 interface SidePanelProps {
   countries: Country[];
-  onClearAll: () => void;
+  onRemoveOne: (code: string, name: string) => void;
+  onRemoveAll: () => void;
 }
 
 export function SidePanel({
   countries,
-  onClearAll
+  onRemoveOne,
+  onRemoveAll
 } : SidePanelProps) {
+  const countriesPresent = countries.length > 0;
+  const noCountriesMessage = "Please select some countries first.";
+
   return (
     <nav className="absolute top-4 left-4 bottom-4 w-72 z-10 rounded-xl border border-white/10 bg-[#151515]/90 text-white p-3">
       <h2 className="text-lg font-semibold m-1">
         Data Analysis
       </h2>
 
-      <div className="flex items-center gap-2">
-        <div className="m-1 w-4/5 min-w-0">
-          <p className={`${countries.length === 0 ? "text-gray-400" : "text-gray-200"}`}>
-            {countries.length === 0 ? "No countries selected." : `${countries.length} ${countries.length > 1 ? "countries" : "country"} selected.`}
-          </p>
-        </div>
+      <div className="m-1">
+        <p className={`${!countriesPresent ? "text-gray-400" : "text-gray-200"}`}>
+          {!countriesPresent ? "No countries selected." : `${countries.length} ${countries.length > 1 ? "countries" : "country"} selected.`}
+        </p>
+      </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            if (countries.length > 0) onClearAll();
+      <div className="flex items-center gap-2 w-full">
+        <Button
+          isActive = {countriesPresent}
+          onClickDo={() => {
+            if (countriesPresent) onRemoveAll();
           }}
-          className={`shrink-0 text-xs font-medium border-2 rounded border-[#835d17] p-2 m-2
-             ${countries.length > 0 ? "bg-[#353535] hover:bg-[#454545]" : "bg-[#252525]"}`}
-          disabled={countries.length === 0}
+          disabledTooltip={noCountriesMessage}
+          className="flex-1"
+        >
+          Show list
+        </Button>
+        <Button
+          isActive = {countriesPresent}
+          onClickDo={() => {
+            if (countriesPresent) onRemoveAll();
+          }}
+          disabledTooltip={noCountriesMessage}
+          className="flex-1"
         >
           Clear all
-        </button>
+        </Button>
       </div>
     </nav>
   )
