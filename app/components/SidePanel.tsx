@@ -13,6 +13,14 @@ interface SidePanelProps {
   onShowDataPlot: (isVisible: boolean) => void;
 }
 
+const DATA_OPTIONS = [
+  { value: "petrol", label: "Petrol" },
+  { value: "diesel", label: "Diesel" },
+  { value: "cpi", label: "CPI / HICP" },
+  { value: "brent", label: "Brent oil" },
+  { value: "wti", label: "WTI oil" },
+] as const;
+
 export function SidePanel({
   countries,
   onRemoveAll,
@@ -65,27 +73,34 @@ export function SidePanel({
       <hr style={{color: "gray"}} className="my-6" />
 
       <p className="font-semibold mb-2">
-        Types of data for analysis
+        Types of data
       </p>
-      {analysisOptions.map((value, index) => (
-        <div key={index} className="flex items-center gap-4 w-full mt-2 ml-4">
-          <p className="font-bold">
-            {index + 1}.
-          </p>
-          <DropdownMenu
-            key={index}
-            value={value}
-            onChange={(nextValue) => onAnalysisOptionChange(index, nextValue)}
-          >
-            <option key={1} value="">Select an option</option>
-            <option key={2} value="petrol">Petrol</option>
-            <option key={3} value="diesel">Diesel</option>
-            <option key={4} value="cpi">CPI / HICP</option>
-            <option key={5} value="brent">Brent oil</option>
-            <option key={6} value="wti">WTI oil</option>
-          </DropdownMenu>
-        </div>
-      ))}
+      {analysisOptions.map((value, index) => {
+        const alreadyTaken = new Set(
+          analysisOptions.filter((opt, idx) => idx !== index && opt !== "")
+        );
+
+        return (
+          <div key={index} className="mt-2 ml-4 flex w-full items-center gap-4">
+            <p className="font-bold">{index + 1}.</p>
+            <DropdownMenu
+              value={value}
+              onChange={(nextValue) => onAnalysisOptionChange(index, nextValue)}
+            >
+              <option value="">Select an option</option>
+              {DATA_OPTIONS.map((opt) => (
+                <option
+                  key={opt.value}
+                  value={opt.value}
+                  disabled={alreadyTaken.has(opt.value)}
+                >
+                  {opt.label}
+                </option>
+              ))}
+            </DropdownMenu>
+          </div>
+        );
+      })}
 
       <hr style={{color: "gray"}} className="my-6"/>
 
@@ -98,7 +113,7 @@ export function SidePanel({
           }}
           className="p-3 mr-2"
         >
-          Perform analysis
+          Display a chart
         </Button>
       </div>
     </nav>

@@ -1,4 +1,4 @@
-path:not(.rsm-geography) {
+.world-map path:not(.rsm-geography) {
     stroke: #CC8000;
     stroke-width: 0.5;
     fill: none

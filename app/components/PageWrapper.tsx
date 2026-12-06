@@ -4,10 +4,12 @@ import { useState } from "react";
 import { WorldMap } from "./WorldMap";
 import { SidePanel } from "./SidePanel";
 import { Country } from "../types/types"
-import styles from "../css/WorldMap.module.css";
 import { PopupWindow } from "./ui/PopupWindow";
 import { Button } from "./ui/Button";
 import { CountryFlag } from "./ui/CountryFlag";
+import { DataChart } from "./ui/DataChart";
+
+import styles from "../css/WorldMap.module.css";
 
 export function PageWrapper() {
   const [selected, setSelected] = useState<Record<string, Country>>({});
@@ -109,8 +111,13 @@ export function PageWrapper() {
       <PopupWindow
         isVisible={showDataPlot}
         onVisibilityChange={setShowDataPlot}
+        size="plot"
       >
-        <p>{analysisOptions.join(", ")}</p>
+        <DataChart
+          isOpen={showDataPlot}
+          countries={sortedCountries}
+          analysisOptions={analysisOptions}
+        />
       </PopupWindow>
     </div>
   );

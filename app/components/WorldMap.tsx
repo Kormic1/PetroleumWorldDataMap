@@ -44,7 +44,7 @@ export function WorldMap({
   return (
     <>
       <ComposableMap
-        className="w-full h-full"
+        className="w-full h-full world-map"
         projection="geoEqualEarth"
         projectionConfig={{ scale: MAP_SCALE, center: MAP_CENTER }}
       >
