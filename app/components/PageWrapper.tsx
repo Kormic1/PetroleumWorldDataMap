@@ -11,8 +11,10 @@ import { CountryFlag } from "./ui/CountryFlag";
 
 export function PageWrapper() {
   const [selected, setSelected] = useState<Record<string, Country>>({});
-  const [showCountriesList, setShowCountriesList] = useState<boolean>(false);
   const [analysisOptions, setAnalysisOptions] = useState<string[]>(["", "", ""]);
+
+  const [showCountriesList, setShowCountriesList] = useState<boolean>(false);
+  const [showDataPlot, setShowDataPlot] = useState<boolean>(false);
 
   function toggleOne(code: string, name: string) {
     setSelected((prev) => {
@@ -69,13 +71,15 @@ export function PageWrapper() {
       <SidePanel
         countries={sortedCountries}
         onRemoveAll={removeAll}
-        onShowCountriesList={setShowCountriesList}
         analysisOptions={analysisOptions}
         onAnalysisOptionChange={updateAnalysisOption}
+        onShowCountriesList={setShowCountriesList}
+        onShowDataPlot={setShowDataPlot}
       />
+      {/* List of selected countries */}
       <PopupWindow
         isVisible={showCountriesList}
-        setVisible={setShowCountriesList}
+        onVisibilityChange={setShowCountriesList}
       >
         <p className="text-xl font-semibold">Selected countries</p>
         <ul className="flex-1 min-h-0 overflow-y-auto mt-4">
@@ -90,7 +94,7 @@ export function PageWrapper() {
                   <p className="ml-8 font-semibold">{c.name}</p>
                 </div>
                 <Button
-                  onClickDo={() => toggleOne(c.code, c.name)}
+                  onClick={() => toggleOne(c.code, c.name)}
                   className="p-2 mr-2"
                 >
                   Remove
@@ -99,6 +103,14 @@ export function PageWrapper() {
             ))
           )}
         </ul>
+      </PopupWindow>
+
+      {/* Plot of selected data */}
+      <PopupWindow
+        isVisible={showDataPlot}
+        onVisibilityChange={setShowDataPlot}
+      >
+        <p>{analysisOptions.join(", ")}</p>
       </PopupWindow>
     </div>
   );

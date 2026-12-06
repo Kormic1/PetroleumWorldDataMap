@@ -7,20 +7,24 @@ import { DropdownMenu } from "./ui/DropdownMenu";
 interface SidePanelProps {
   countries: Country[];
   onRemoveAll: () => void;
-  onShowCountriesList: (isVisible: boolean) => void;
   analysisOptions: string[];
   onAnalysisOptionChange: (index: number, value: string) => void;
+  onShowCountriesList: (isVisible: boolean) => void;
+  onShowDataPlot: (isVisible: boolean) => void;
 }
 
 export function SidePanel({
   countries,
   onRemoveAll,
-  onShowCountriesList,
   analysisOptions,
-  onAnalysisOptionChange
+  onAnalysisOptionChange,
+  onShowCountriesList,
+  onShowDataPlot
 } : SidePanelProps) {
-  const countriesPresent = countries.length > 0;
+  const areCountriesPresent = countries.length > 0;
   const noCountriesMessage = "Please select some countries.";
+
+  const areSettingsPresent = !analysisOptions.every(option => option === "") && areCountriesPresent;
   const missingSettingsMessage = "Please select some countries and types of data.";
 
   return (
@@ -30,16 +34,16 @@ export function SidePanel({
       </h2>
 
       <div>
-        <p className={`${!countriesPresent ? "text-gray-400" : "text-gray-200"}`}>
-          {!countriesPresent ? "No countries selected." : `${countries.length} ${countries.length > 1 ? "countries" : "country"} selected.`}
+        <p className={`${!areCountriesPresent ? "text-gray-400" : "text-gray-200"}`}>
+          {!areCountriesPresent ? "No countries selected." : `${countries.length} ${countries.length > 1 ? "countries" : "country"} selected.`}
         </p>
       </div>
 
       <div className="flex items-center gap-4 w-full mt-2">
         <Button
-          isActive = {countriesPresent}
-          onClickDo={() => {
-            if (countriesPresent) onShowCountriesList(true);
+          isActive = {areCountriesPresent}
+          onClick={() => {
+            if (areCountriesPresent) onShowCountriesList(true);
           }}
           disabledTooltip={noCountriesMessage}
           className="flex-1 py-2"
@@ -47,9 +51,9 @@ export function SidePanel({
           Show selected
         </Button>
         <Button
-          isActive = {countriesPresent}
-          onClickDo={() => {
-            if (countriesPresent) onRemoveAll();
+          isActive = {areCountriesPresent}
+          onClick={() => {
+            if (areCountriesPresent) onRemoveAll();
           }}
           disabledTooltip={noCountriesMessage}
           className="flex-1 py-2"
@@ -87,9 +91,11 @@ export function SidePanel({
 
       <div className="flex justify-end items-end">
         <Button
-          isActive={!analysisOptions.every(option => option === "") && countriesPresent}
+          isActive={areSettingsPresent}
           disabledTooltip={missingSettingsMessage}
-          onClickDo={onRemoveAll}
+          onClick={() => {
+            if (areSettingsPresent) onShowDataPlot(true);
+          }}
           className="p-3 mr-2"
         >
           Perform analysis

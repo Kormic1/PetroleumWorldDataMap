@@ -1,6 +1,6 @@
 interface ButtonProps {
   isActive?: boolean;
-  onClickDo: () => void;
+  onClick: () => void;
   disabledTooltip?: string;
   className? : string;
   children: React.ReactNode;
@@ -8,7 +8,7 @@ interface ButtonProps {
 
 export function Button({
   isActive = true,
-  onClickDo,
+  onClick,
   disabledTooltip,
   className,
   children
@@ -16,7 +16,7 @@ export function Button({
   return (
     <button
       type="button"
-      onClick={() => onClickDo()}
+      onClick={() => onClick()}
       title={!isActive ? disabledTooltip : undefined}
       className={`text-xs font-semibold border-2 rounded border-[#835d17]
           ${isActive ? "bg-[#353535] hover:bg-[#454545]" : "bg-[#252525] text-gray-400"} ${className}`}
