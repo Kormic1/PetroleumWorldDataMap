@@ -12,6 +12,7 @@ import { CountryFlag } from "./ui/CountryFlag";
 export function PageWrapper() {
   const [selected, setSelected] = useState<Record<string, Country>>({});
   const [showCountriesList, setShowCountriesList] = useState<boolean>(false);
+  const [analysisOptions, setAnalysisOptions] = useState<string[]>(["", "", ""]);
 
   function toggleOne(code: string, name: string) {
     setSelected((prev) => {
@@ -48,6 +49,12 @@ export function PageWrapper() {
     setSelected({})
   };
 
+  function updateAnalysisOption(index: number, value: string) {
+    setAnalysisOptions((current) =>
+      current.map((selected, i) => (i === index ? value : selected))
+    );
+  }
+
   const sortedCountries = Object.values(selected).sort((a, b) =>
     a.name.localeCompare(b.name)
   );
@@ -63,6 +70,8 @@ export function PageWrapper() {
         countries={sortedCountries}
         onRemoveAll={removeAll}
         onShowCountriesList={setShowCountriesList}
+        analysisOptions={analysisOptions}
+        onAnalysisOptionChange={updateAnalysisOption}
       />
       <PopupWindow
         isVisible={showCountriesList}
@@ -74,7 +83,7 @@ export function PageWrapper() {
             sortedCountries.map((c) => (
               <li
                 key={c.code}
-                className="flex items-center justify-between border border-white/20 rounded-lg bg-[#252525] p-2 m-2"
+                className="flex items-center justify-between border border-white/20 rounded-lg bg-[#252525] m-2"
               >
                 <div className="flex items-center justify-start">
                   <CountryFlag code={c.code} className="p-4 ml-4" />
@@ -82,7 +91,7 @@ export function PageWrapper() {
                 </div>
                 <Button
                   onClickDo={() => toggleOne(c.code, c.name)}
-                  className="p-4"
+                  className="p-2 mr-2"
                 >
                   Remove
                 </Button>
