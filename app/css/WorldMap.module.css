@@ -1,0 +1,21 @@
+.world-map path:not(.rsm-geography) {
+    stroke: #CC8000;
+    stroke-width: 0.5;
+    fill: none
+}
+
+.rsm-geography[data-selected="false"] {
+  outline: none;
+  fill: #171717
+}
+.rsm-geography[data-selected="true"] {
+  outline: none;
+  fill: #926d1d
+}
+
+.rsm-geography[data-selected="false"]:hover {
+  fill: #464117
+}
+.rsm-geography[data-selected="true"]:hover {
+  fill: #866e2b
+}

@@ -1,9 +1,9 @@
-import WorldMap from "./components/WorldMap";
+import { PageWrapper } from "./components/PageWrapper";
 
 export default function Home() {
   return (
     <main>
-      <WorldMap />
+      <PageWrapper />
     </main>
   );
 }
